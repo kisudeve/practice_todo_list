@@ -1,14 +1,15 @@
 import { useState } from "react";
 import Button from "./html/Button";
 import Input from "./html/Input";
-import { useTodoActionContext } from "../contexts/todos/useTodoContext";
+import { useDispatch } from "react-redux";
+import { addTodo } from "../store/slice/todoSlice";
 
 export default function TodoEditor() {
   const [text, setText] = useState("");
-  const { addTodo } = useTodoActionContext();
+  const dispatch = useDispatch();
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    addTodo(text);
+    dispatch(addTodo({ text }));
     setText("");
   };
   return (

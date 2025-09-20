@@ -1,12 +1,13 @@
+import { Provider } from "react-redux";
 import Todo from "./components/Todo";
-import TodoProviders from "./contexts/todos/todoProvider";
+import { store } from "./store/store";
 
 export default function App() {
   return (
     <>
-      <TodoProviders>
+      <Provider store={store}>
         <Todo />
-      </TodoProviders>
+      </Provider>
     </>
   );
 }
