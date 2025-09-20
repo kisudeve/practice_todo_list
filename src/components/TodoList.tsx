@@ -1,10 +1,9 @@
-import { useSelector } from "react-redux";
 import TodoListEmpty from "./TodoListEmpty";
 import TodoListItem from "./TodoListItem";
-import { RootState } from "../store/store";
+import { useTodoStore } from "../store/todoStore";
 
 export default function TodoList() {
-  const todos = useSelector((state: RootState) => state.todos.todos);
+  const todos = useTodoStore((state) => state.todos);
   return (
     <>
       <ul className="todo__list">
