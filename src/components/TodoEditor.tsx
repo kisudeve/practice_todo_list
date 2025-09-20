@@ -1,13 +1,11 @@
 import { useState } from "react";
 import Button from "./html/Button";
 import Input from "./html/Input";
+import { useTodoActionContext } from "../contexts/todos/useTodoContext";
 
-export default function TodoEditor({
-  addTodo,
-}: {
-  addTodo: (text: string) => void;
-}) {
+export default function TodoEditor() {
   const [text, setText] = useState("");
+  const { addTodo } = useTodoActionContext();
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     addTodo(text);

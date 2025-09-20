@@ -3,19 +3,12 @@ import Button from "./html/Button";
 import Checkbox from "./html/Checkbox";
 import SvgClose from "./svg/SvgClose";
 import SvgPencil from "./svg/SvgPencil";
-import { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
+import { useTodoActionContext } from "../contexts/todos/useTodoContext";
 
-export default function TodoListItem({
-  todo,
-  toggleTodo,
-  updateTodo,
-  deleteTodo,
-}: {
-  todo: Todo;
-  toggleTodo: (id: string) => void;
-  deleteTodo: (id: string) => void;
-  updateTodo: (id: string, text: string) => void;
-}) {
+export default React.memo(function TodoListItem({ todo }: { todo: Todo }) {
+  console.log("TodoListItem");
+  const { deleteTodo, toggleTodo, updateTodo } = useTodoActionContext();
   const [isEdit, setIsEdit] = useState(false);
   const [text, setText] = useState(todo.text);
   useEffect(() => {
@@ -68,4 +61,4 @@ export default function TodoListItem({
       </li>
     </>
   );
-}
+});
